@@ -1,45 +1,113 @@
 name: Publish release
 
-# The private app repository pushes a release-v<version> branch holding the two installers
-# (through a deploy key that cannot touch main or tags). This turns it into the public,
-# immutable GitHub release the website links to, then deletes the hand-off branch.
+# The private app repository builds the macOS installer on the owner's runner and pushes a
+# release-v<version> branch here holding SophiaLabs-<version>.dmg and SOURCE_SHA.txt (the exact
+# app commit). This workflow builds the Windows installer from that same commit on a GitHub-hosted
+# runner (free for public repositories), reading the private source through a read-only deploy key
+# (secret APP_REPO_DEPLOY_KEY). Only the finished installers are published; the source is never
+# uploaded, and the build output is kept quiet so logs show no source. Then the hand-off branch is
+# deleted. Releases here are immutable.
 on:
   push:
     branches: ["release-v*"]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: publish-release
   cancel-in-progress: false
 
 jobs:
-  publish:
+  check:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.c.outputs.tag }}
+      v: ${{ steps.c.outputs.v }}
+      sha: ${{ steps.c.outputs.sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Check the installers
-        id: check
+        with: { persist-credentials: false }
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           tag="${GITHUB_REF_NAME#release-}"; v="${tag#v}"
           [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad version '$v'"; exit 1; }
-          dmg="SophiaLabs-$v.dmg"; exe="SophiaLabs-Setup-$v.exe"
-          test -f "$dmg" && test -f "$exe" || { echo "expected $dmg and $exe"; ls -la; exit 1; }
-          extra=$(git ls-files | grep -vxF -e "$dmg" -e "$exe" || true)
+          dmg="SophiaLabs-$v.dmg"
+          test -f "$dmg" || { echo "expected $dmg"; exit 1; }
+          extra=$(git ls-files | grep -vxF -e "$dmg" -e SOURCE_SHA.txt || true)
           test -z "$extra" || { echo "unexpected files: $extra"; exit 1; }
-          for f in "$dmg" "$exe"; do [ "$(stat -c %s "$f")" -gt 10000000 ] || { echo "$f is too small"; exit 1; }; done
-          if gh release view "$tag" >/dev/null 2>&1; then echo "release $tag already exists; leaving it untouched"; exit 1; fi
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "v=$v" >> "$GITHUB_OUTPUT"
-          sha256sum "$dmg" "$exe" > SHA256SUMS.txt
-        env:
-          GH_TOKEN: ${{ github.token }}
+          [ "$(stat -c %s "$dmg")" -gt 10000000 ] || { echo "$dmg is too small"; exit 1; }
+          sha=$(tr -d '[:space:]' < SOURCE_SHA.txt)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "bad SOURCE_SHA"; exit 1; }
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "release $tag already exists"; exit 1; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "v=$v" >> "$GITHUB_OUTPUT"; echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  build-windows:
+    needs: check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: aoxendine3/sophia-labs-app
+          ref: ${{ needs.check.outputs.sha }}
+          ssh-key: ${{ secrets.APP_REPO_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: "22" }
+      - name: Check the source version matches the tag
+        shell: pwsh
+        run: |
+          $v = (python -c "import sophia_labs;print(sophia_labs.__version__)")
+          if ($v -ne "${{ needs.check.outputs.v }}") { throw "source is $v, tag is ${{ needs.check.outputs.v }}" }
+      - name: Tests
+        shell: pwsh
+        run: |
+          pip install -q ".[full]"
+          python -m unittest discover -s tests 2>&1 | Select-Object -Last 3
+          if ($LASTEXITCODE -ne 0) { throw "tests failed" }
+      - name: Windows app + installer
+        shell: pwsh
+        run: |
+          npm --prefix web ci --silent
+          npm --prefix web run build --silent | Out-Null
+          pip install -q ".[build]" pillow
+          python -c "from PIL import Image; Image.open('packaging/icon.png').save('packaging/windows/SophiaLabs.ico', sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])"
+          python -m PyInstaller --noconfirm --clean --log-level ERROR --distpath dist --workpath build packaging/sophia_labs.spec
+          if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
+          choco install innosetup -y --no-progress | Out-Null
+          $env:SOPHIA_VERSION = "${{ needs.check.outputs.v }}"
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /Q packaging\windows\SophiaLabs.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+          Get-ChildItem dist\*Setup*.exe | Select-Object Name, Length
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: SophiaLabs-setup
+          path: dist/SophiaLabs-Setup-${{ needs.check.outputs.v }}.exe
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: [check, build-windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: SophiaLabs-setup, path: . }
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.check.outputs.tag }}
-          V: ${{ steps.check.outputs.v }}
+          TAG: ${{ needs.check.outputs.tag }}
+          V: ${{ needs.check.outputs.v }}
         run: |
+          dmg="SophiaLabs-$V.dmg"; exe="SophiaLabs-Setup-$V.exe"
+          [ "$(stat -c %s "$exe")" -gt 10000000 ] || { echo "$exe is too small"; exit 1; }
+          sha256sum "$dmg" "$exe" > SHA256SUMS.txt
           cat > notes.md <<NOTES
           Install: macOS (Apple Silicon) \`.dmg\`, or the Windows \`Setup.exe\`. Free for 7 days; then
           paste your licence key in **Settings → Licence** (buy one at https://aoxendine3.github.io/sophia-labs/#get).
@@ -52,7 +120,7 @@ jobs:
           SHA-256 checksums are in SHA256SUMS.txt.
           NOTES
           sed -i 's/^          //' notes.md
-          gh release create "$TAG" "SophiaLabs-$V.dmg" "SophiaLabs-Setup-$V.exe" SHA256SUMS.txt \
+          gh release create "$TAG" "$dmg" "$exe" SHA256SUMS.txt \
             --target main --title "Sophia Labs $V" --notes-file notes.md --latest
       - name: Remove the hand-off branch
         run: git push origin --delete "$GITHUB_REF_NAME"
