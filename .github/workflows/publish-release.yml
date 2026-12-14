@@ -27,7 +27,7 @@ jobs:
       sha: ${{ steps.c.outputs.sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: { persist-credentials: false }
+        with: { persist-credentials: false, fetch-depth: 0 }
       - id: c
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,7 +36,9 @@ jobs:
           [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad version '$v'"; exit 1; }
           dmg="SophiaLabs-$v.dmg"
           test -f "$dmg" || { echo "expected $dmg"; exit 1; }
-          extra=$(git ls-files | grep -vxF -e "$dmg" -e SOURCE_SHA.txt || true)
+          # The branch must be main plus exactly these two files: nothing else may change.
+          changed=$(git diff --name-only origin/main...HEAD)
+          extra=$(printf '%s\n' "$changed" | grep -vxF -e "$dmg" -e SOURCE_SHA.txt | grep -v '^$' || true)
           test -z "$extra" || { echo "unexpected files: $extra"; exit 1; }
           [ "$(stat -c %s "$dmg")" -gt 10000000 ] || { echo "$dmg is too small"; exit 1; }
           sha=$(tr -d '[:space:]' < SOURCE_SHA.txt)
