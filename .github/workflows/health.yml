@@ -1,0 +1,58 @@
+name: Daily health check
+
+# Runs on GitHub's servers every day and after each site or release publish. Any failure makes
+# this workflow fail, and GitHub emails the repository owner the same day.
+on:
+  schedule:
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Publish landing page", "Publish release"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Website, downloads, checkout and licence service
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE: https://aoxendine3.github.io/sophia-labs
+          WORKER: https://sophia-labs-fulfilment.superanjox.workers.dev
+          PAY: https://buy.stripe.com/dRm28r9Fc0d207d8xAdIA03
+        run: |
+          set -u; fail=0
+          bad() { echo "::error::$1"; fail=1; }
+          code() { curl -s -o /dev/null -L --retry 3 --retry-delay 5 -m 30 -w '%{http_code}' "$@"; }
+          get()  { curl -sfL --retry 3 --retry-delay 5 -m 30 "$1?nc=$RANDOM"; }
+
+          index=$(get "$SITE/") || bad "website home page does not load"
+          echo "$index" | grep -qF "$PAY" || bad "Buy button is not the live Stripe link"
+          if echo "$index" | grep -qiE 'test mode|buy\.stripe\.com/test_'; then bad "test-mode text on the website"; fi
+          get "$SITE/thanks.html" >/dev/null || bad "thank-you page does not load"
+          get "$SITE/assets/thanks.js" | grep -qF "$WORKER" || bad "thank-you page does not point at the licence service"
+          for f in assets/site.css assets/checkout.js assets/favicon.png assets/icon-256.png; do
+            [ "$(code "$SITE/$f")" = 200 ] || bad "website file missing: $f"
+          done
+
+          latest=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName --jq .tagName) || bad "no published release"
+          v="${latest#v}"
+          echo "$index" | grep -qF "id=\"version\">$v<" || bad "website shows a different version than the latest release ($v)"
+          for a in "SophiaLabs-$v.dmg" "SophiaLabs-Setup-$v.exe"; do
+            [ "$(code -r 0-1023 "https://github.com/$GITHUB_REPOSITORY/releases/download/$latest/$a")" = 206 ] \
+              || bad "download is broken: $a"
+          done
+          [ "$(code "https://github.com/$GITHUB_REPOSITORY/releases/latest")" = 200 ] || bad "releases/latest link is broken"
+
+          [ "$(code "$PAY")" = 200 ] || bad "Stripe checkout link does not load"
+
+          [ "$(code "$WORKER/revoked")" = 200 ] || bad "licence service is down"
+          [ "$(code "$WORKER/licence?session_id=bad")" = 400 ] || bad "licence service answers wrongly"
+          [ "$(code -X POST -H 'Stripe-Signature: t=1,v1=00' -d '{}' "$WORKER/stripe/webhook")" = 400 ] \
+            || bad "licence service accepts unsigned webhooks"
+
+          [ "$fail" = 0 ] && echo "All checks passed (release $latest)."
+          exit $fail

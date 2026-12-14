@@ -1,0 +1,58 @@
+name: Publish release
+
+# The private app repository pushes a release-v<version> branch holding the two installers
+# (through a deploy key that cannot touch main or tags). This turns it into the public,
+# immutable GitHub release the website links to, then deletes the hand-off branch.
+on:
+  push:
+    branches: ["release-v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check the installers
+        id: check
+        run: |
+          tag="${GITHUB_REF_NAME#release-}"; v="${tag#v}"
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad version '$v'"; exit 1; }
+          dmg="SophiaLabs-$v.dmg"; exe="SophiaLabs-Setup-$v.exe"
+          test -f "$dmg" && test -f "$exe" || { echo "expected $dmg and $exe"; ls -la; exit 1; }
+          extra=$(git ls-files | grep -vxF -e "$dmg" -e "$exe" || true)
+          test -z "$extra" || { echo "unexpected files: $extra"; exit 1; }
+          for f in "$dmg" "$exe"; do [ "$(stat -c %s "$f")" -gt 10000000 ] || { echo "$f is too small"; exit 1; }; done
+          if gh release view "$tag" >/dev/null 2>&1; then echo "release $tag already exists; leaving it untouched"; exit 1; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "v=$v" >> "$GITHUB_OUTPUT"
+          sha256sum "$dmg" "$exe" > SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.check.outputs.tag }}
+          V: ${{ steps.check.outputs.v }}
+        run: |
+          cat > notes.md <<NOTES
+          Install: macOS (Apple Silicon) \`.dmg\`, or the Windows \`Setup.exe\`. Free for 7 days; then
+          paste your licence key in **Settings → Licence** (buy one at https://aoxendine3.github.io/sophia-labs/#get).
+
+          These builds are not yet signed with an Apple Developer ID or a Windows code-signing
+          certificate. On macOS, the first time: right-click **Sophia Labs** in Applications,
+          choose **Open**, then **Open** again. On Windows, if SmartScreen appears: **More info**,
+          then **Run anyway**.
+
+          SHA-256 checksums are in SHA256SUMS.txt.
+          NOTES
+          sed -i 's/^          //' notes.md
+          gh release create "$TAG" "SophiaLabs-$V.dmg" "SophiaLabs-Setup-$V.exe" SHA256SUMS.txt \
+            --target main --title "Sophia Labs $V" --notes-file notes.md --latest
+      - name: Remove the hand-off branch
+        run: git push origin --delete "$GITHUB_REF_NAME"
