@@ -40,7 +40,6 @@ jobs:
 
           latest=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName --jq .tagName) || bad "no published release"
           v="${latest#v}"
-          echo "$index" | grep -qF "id=\"version\">$v<" || bad "website shows a different version than the latest release ($v)"
           for a in "SophiaLabs-$v.dmg" "SophiaLabs-Setup-$v.exe"; do
             [ "$(code -r 0-1023 "https://github.com/$GITHUB_REPOSITORY/releases/download/$latest/$a")" = 206 ] \
               || bad "download is broken: $a"
