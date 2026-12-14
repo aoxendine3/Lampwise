@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src https://*.workers.dev; base-uri 'none'; form-action 'none'">
+  <!-- The checkout session ID is in this page's address; never send it on as a referrer. -->
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Thank you · Sophia Labs</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+  <header class="nav wrap">
+    <a class="brand" href="./"><img src="assets/icon-256.png" alt="" width="28" height="28"> Sophia Labs</a>
+  </header>
+
+  <main class="wrap thanks">
+    <p class="kicker">Payment received</p>
+    <h1 class="display">Thank you. Welcome to Sophia Labs.</h1>
+    <p class="lede">Stripe has emailed your receipt. Your licence key is below: keep a copy, it is how the app knows this install is yours.</p>
+
+    <section class="card step">
+      <h3>1. Your licence key</h3>
+      <p id="lic-status" class="mute" role="status" aria-live="polite">Fetching your licence…</p>
+      <div id="lic-box" hidden>
+        <textarea id="lic" class="licence" rows="4" readonly spellcheck="false" aria-label="Licence key"></textarea>
+        <div class="row">
+          <button id="copy" class="btn-gold" type="button">Copy licence</button>
+          <button id="save" class="btn" type="button">Save as file</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card step">
+      <h3>2. Download the app</h3>
+      <p>macOS (Apple Silicon) and Windows installers are on the releases page.</p>
+      <div class="row"><a class="btn" href="https://github.com/aoxendine3/sophia-labs/releases/latest" rel="noopener">Download Sophia Labs</a></div>
+    </section>
+
+    <section class="card step">
+      <h3>3. Activate</h3>
+      <p>Open Sophia Labs, go to <strong>Settings → Licence</strong>, paste the key and press <strong>Activate</strong>. The check happens on your computer; the app does not phone home.</p>
+    </section>
+
+    <p class="mute small">Trouble? Reply to your Stripe receipt email and quote the time of purchase.</p>
+  </main>
+
+  <footer class="wrap foot">
+    <span>© 2026 Anthony Oxendine. All rights reserved.</span>
+    <span class="mute">Sophia Labs is proprietary software.</span>
+  </footer>
+
+  <script src="assets/thanks.js"></script>
+</body>
+</html>
