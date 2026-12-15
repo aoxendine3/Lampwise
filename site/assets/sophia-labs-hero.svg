@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Sophia Labs — Local-First Learning Studio">
+  <defs>
+    <radialGradient id="bgGlow" cx="62%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#172554" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#0b1120" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#050811" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="goldAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#926c15"/>
+    </linearGradient>
+    <linearGradient id="cyanStroke" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="prismFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgGlow)"/>
+  <circle cx="740" cy="300" r="290" fill="url(#goldAura)"/>
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.45">
+    <line x1="0" y1="158" x2="1200" y2="158"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="472" x2="1200" y2="472"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+  </g>
+
+  <!-- Astrolabe / Z3 Proof Orbits -->
+  <g fill="none" transform="translate(740,305)">
+    <circle r="215" stroke="url(#goldStroke)" stroke-width="1.4" opacity="0.55" stroke-dasharray="4 6"/>
+    <circle r="172" stroke="url(#cyanStroke)" stroke-width="1.2" opacity="0.65"/>
+    <ellipse rx="235" ry="76" stroke="url(#goldStroke)" stroke-width="1.5" opacity="0.7" transform="rotate(-18)"/>
+    <ellipse rx="235" ry="76" stroke="url(#cyanStroke)" stroke-width="1.1" opacity="0.55" transform="rotate(24)"/>
+
+    <!-- Faceted Geometric Knowledge Prism -->
+    <polygon points="0,-138 120,-42 74,108 -74,108 -120,-42" fill="url(#prismFace)" stroke="url(#goldStroke)" stroke-width="2"/>
+    <polygon points="0,-138 0,18 120,-42" fill="#38bdf8" opacity="0.12"/>
+    <polygon points="0,-138 -120,-42 0,18" fill="#d4af37" opacity="0.14"/>
+    <line x1="0" y1="-138" x2="0" y2="108" stroke="#fde68a" stroke-width="1.2" opacity="0.75"/>
+    <line x1="-120" y1="-42" x2="120" y2="-42" stroke="#38bdf8" stroke-width="1.2" opacity="0.65"/>
+    <line x1="0" y1="18" x2="74" y2="108" stroke="#d4af37" stroke-width="1.2" opacity="0.65"/>
+    <line x1="0" y1="18" x2="-74" y2="108" stroke="#d4af37" stroke-width="1.2" opacity="0.65"/>
+
+    <!-- Core Verification Seal -->
+    <circle r="20" fill="#0b1120" stroke="url(#goldStroke)" stroke-width="2.2"/>
+    <circle r="7" fill="#38bdf8"/>
+
+    <!-- Constellation Nodes -->
+    <g fill="#fde68a">
+      <circle cx="0" cy="-138" r="5"/>
+      <circle cx="120" cy="-42" r="5"/>
+      <circle cx="74" cy="108" r="5"/>
+      <circle cx="-74" cy="108" r="5"/>
+      <circle cx="-120" cy="-42" r="5"/>
+    </g>
+    <g fill="#38bdf8">
+      <circle cx="172" cy="0" r="4.5"/>
+      <circle cx="-172" cy="0" r="4.5"/>
+      <circle cx="145" cy="-115" r="3.5"/>
+      <circle cx="-145" cy="115" r="3.5"/>
+    </g>
+  </g>
+
+  <!-- Left Editorial Specification Block -->
+  <g transform="translate(72,152)" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="0" y="0" width="230" height="30" rx="15" fill="#172554" stroke="#d4af37" stroke-opacity="0.5"/>
+    <text x="16" y="20" fill="#fde68a" font-size="12" font-weight="700" letter-spacing="2">SOPHIA LABS · v1.5.0</text>
+    <text x="0" y="92" fill="#f8fafc" font-size="48" font-weight="700" letter-spacing="-1">Learn. Prove.</text>
+    <text x="0" y="148" fill="#d4af37" font-size="48" font-weight="700" letter-spacing="-1">Verify Locally.</text>
+    <text x="0" y="198" fill="#94a3b8" font-size="18">43-subject curriculum · Z3 formal verifier</text>
+    <text x="0" y="226" fill="#94a3b8" font-size="18">Ed25519 signed ledger · 191 verified resources</text>
+
+    <!-- Status Chips -->
+    <g transform="translate(0,268)" font-family="ui-monospace, Menlo, monospace" font-size="12">
+      <rect x="0" y="0" width="136" height="32" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="14" y="20" fill="#38bdf8">100% LOCAL-FIRST</text>
+      <rect x="148" y="0" width="136" height="32" rx="6" fill="#0f172a" stroke="#d4af37" stroke-opacity="0.45"/>
+      <text x="162" y="20" fill="#fde68a">macOS · WINDOWS</text>
+    </g>
+  </g>
+</svg>

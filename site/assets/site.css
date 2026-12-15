@@ -86,3 +86,15 @@ h2.display { font-size: clamp(28px, 4vw, 40px); }
 .included { margin: 0 0 14px; padding-left: 20px; color: var(--mute); font-size: 15px; }
 .included li { margin: 6px 0; }
 .included strong { color: inherit; filter: brightness(1.35); }
+
+/* Bespoke 16:9 Brand Hero Visual */
+.hero .hero-icon {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+  margin-top: 2rem;
+  display: block;
+}
