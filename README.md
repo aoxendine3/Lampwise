@@ -1,4 +1,8 @@
-# Sophia Labs
+# Sophia Labs (`PUBLIC FRONT-FACING STOREFRONT & RELEASES REPO`)
+
+> **Repository Role:** **`[PUBLIC — FRONT-FACING SITE & INSTALLER RELEASES]`** (`aoxendine3/sophia-labs`)
+> - **Local Path:** `~/Developer/sophia-labs-public`
+> - **Companion Private Backend & Source Repo:** `aoxendine3/sophia-labs-app` (`~/Developer/sophia-labs`)
 
 A local-first learning studio: a 43-subject, eight-semester curriculum taught by a Dean and ten
 specialist agents, running on your own Mac or Windows PC with your own models.
@@ -7,5 +11,4 @@ specialist agents, running on your own Mac or Windows PC with your own models.
 - Download (free 7-day trial): https://github.com/aoxendine3/sophia-labs/releases/latest
 - Buy a licence: https://aoxendine3.github.io/sophia-labs/#get
 
-This repository holds the website and the installers only. Sophia Labs is proprietary software;
-all rights reserved.
+This public repository holds the front-facing website (`site/`) and release installers only. All application and fulfilment source code lives in the private backend repository. Sophia Labs is proprietary software; all rights reserved.
