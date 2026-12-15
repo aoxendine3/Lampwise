@@ -33,7 +33,6 @@ h2.display { font-size: clamp(28px, 4vw, 40px); }
 .lede { max-width: 640px; color: var(--mute); font-size: 18px; }
 
 .hero { position: relative; padding-top: 56px; padding-bottom: 88px; }
-.hero-icon { position: absolute; right: 24px; top: 72px; border-radius: 32px; opacity: 0.9; }
 @media (max-width: 860px) { .nav nav { display: none; } }
 
 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
@@ -88,10 +87,8 @@ h2.display { font-size: clamp(28px, 4vw, 40px); }
 .included strong { color: inherit; filter: brightness(1.35); }
 
 /* Bespoke 16:9 Brand Hero Visual — static flow cleanly below CTA (zero headline overlap) */
-.hero .hero-icon {
+.hero-banner {
   position: static;
-  right: auto;
-  top: auto;
   opacity: 1;
   width: 100%;
   max-width: 100%;
