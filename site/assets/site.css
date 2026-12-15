@@ -34,7 +34,7 @@ h2.display { font-size: clamp(28px, 4vw, 40px); }
 
 .hero { position: relative; padding-top: 56px; padding-bottom: 88px; }
 .hero-icon { position: absolute; right: 24px; top: 72px; border-radius: 32px; opacity: 0.9; }
-@media (max-width: 860px) { .hero-icon { display: none; } .nav nav { display: none; } }
+@media (max-width: 860px) { .nav nav { display: none; } }
 
 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .center { justify-content: center; text-align: center; }
@@ -87,14 +87,18 @@ h2.display { font-size: clamp(28px, 4vw, 40px); }
 .included li { margin: 6px 0; }
 .included strong { color: inherit; filter: brightness(1.35); }
 
-/* Bespoke 16:9 Brand Hero Visual */
+/* Bespoke 16:9 Brand Hero Visual — static flow cleanly below CTA (zero headline overlap) */
 .hero .hero-icon {
+  position: static;
+  right: auto;
+  top: auto;
+  opacity: 1;
   width: 100%;
   max-width: 100%;
   height: auto;
   border-radius: 16px;
   border: 1px solid rgba(212, 175, 55, 0.28);
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   display: block;
 }
