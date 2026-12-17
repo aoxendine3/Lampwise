@@ -34,7 +34,7 @@ jobs:
           if echo "$index" | grep -qiE 'test mode|buy\.stripe\.com/test_'; then bad "test-mode text on the website"; fi
           get "$SITE/thanks.html" >/dev/null || bad "thank-you page does not load"
           get "$SITE/assets/thanks.js" | grep -qF "$WORKER" || bad "thank-you page does not point at the licence service"
-          for f in assets/site.css assets/checkout.js assets/favicon.png assets/icon-256.png; do
+          for f in assets/site.css assets/checkout.js assets/favicon.png assets/icon-256.png assets/og-card.png assets/sophia-labs-hero.svg; do
             [ "$(code "$SITE/$f")" = 200 ] || bad "website file missing: $f"
           done
 
