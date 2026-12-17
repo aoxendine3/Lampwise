@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Check a Sophia Labs mastery credential in your browser. Nothing is uploaded.">
+  <title>Check a credential · Sophia Labs</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+  <header class="nav wrap">
+    <a class="brand" href="./"><img src="assets/icon-256.png" alt="" width="28" height="28"> Sophia Labs</a>
+  </header>
+
+  <main class="wrap thanks">
+    <p class="kicker">Credential check</p>
+    <h1 class="display">Check a Sophia Labs credential.</h1>
+    <p class="lede">Choose the credential file a learner sent you, or paste its contents. The check runs in this browser; the file is never uploaded.</p>
+
+    <section class="card step">
+      <h3>1. The credential</h3>
+      <div class="row"><input id="file" type="file" accept=".json,application/json" aria-label="Credential file"></div>
+      <textarea id="paste" class="licence" rows="6" spellcheck="false" aria-label="Credential contents" placeholder="…or paste the contents of sophia-credential-….json here"></textarea>
+      <div class="row"><button id="check" class="btn-gold" type="button">Check credential</button></div>
+    </section>
+
+    <section class="card step" id="out" hidden>
+      <h3 id="verdict" role="status" aria-live="polite"></h3>
+      <p id="reason"></p>
+      <dl id="facts" class="facts"></dl>
+    </section>
+
+    <section class="card step">
+      <h3>What a valid result means</h3>
+      <p>The credential's contents have not changed since it was signed, and the signature matches the issuing key shown above. Each copy of Sophia Labs signs with its own key, created on the learner's computer; there is no central registry. To be sure a credential came from a particular learner, ask them to confirm the key fingerprint from <strong>Credentials</strong> in their app.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>© 2026 Anthony Oxendine. All rights reserved.</span>
+    <span class="mute">Sophia Labs is proprietary software.</span>
+  </footer>
+
+  <script src="assets/verify.js"></script>
+</body>
+</html>
