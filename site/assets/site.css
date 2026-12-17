@@ -105,3 +105,4 @@ h2.display { font-size: clamp(28px, 4vw, 40px); }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.25rem; margin: 1rem 0 0; }
 .facts dt { color: #6b6b6b; }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }

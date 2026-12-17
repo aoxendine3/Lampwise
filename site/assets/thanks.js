@@ -40,6 +40,9 @@ const SOPHIA_FULFILMENT = {
           .filter((l) => ok(l.licence));
         if (list.length) {
           show(list);
+          // A bundle also buys Creator Studio: offer its download too.
+          const studio = document.getElementById("studio-dl");
+          if (studio && list.some((l) => l.product === "creator-studio")) studio.hidden = false;
           say(list.length > 1 ? "Here are your licence keys, one for each app." : "Here is your licence key.");
           return;
         }
