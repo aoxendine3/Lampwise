@@ -11,7 +11,6 @@ const SOPHIA_FULFILMENT = {
   const base = (SOPHIA_FULFILMENT.fulfilment || "").trim().replace(/\/+$/, "");
   const status = document.getElementById("lic-status");
   const box = document.getElementById("lic-box");
-  const field = document.getElementById("lic");
 
   const params = new URLSearchParams(location.search);
   const sid = params.get("session_id") || "";
@@ -35,11 +34,13 @@ const SOPHIA_FULFILMENT = {
     try {
       const res = await fetch(`${base}/licence?session_id=${encodeURIComponent(sid)}`, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
       if (res.status === 200) {
-        const { licence } = await res.json();
-        if (typeof licence === "string" && /^SL1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(licence)) {
-          field.value = licence;
-          box.hidden = false;
-          say("Here is your licence key.");
+        const data = await res.json();
+        const ok = (k) => typeof k === "string" && /^SL1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(k);
+        const list = (Array.isArray(data.licences) && data.licences.length ? data.licences : [{ name: "Sophia Labs", licence: data.licence }])
+          .filter((l) => ok(l.licence));
+        if (list.length) {
+          show(list);
+          say(list.length > 1 ? "Here are your licence keys, one for each app." : "Here is your licence key.");
           return;
         }
       } else if (res.status !== 202) {
@@ -51,15 +52,39 @@ const SOPHIA_FULFILMENT = {
   }
   poll();
 
-  document.getElementById("copy").addEventListener("click", async (e) => {
-    try { await navigator.clipboard.writeText(field.value); e.target.textContent = "Copied"; }
-    catch (_) { field.select(); e.target.textContent = "Press ⌘C to copy"; }
-  });
-  document.getElementById("save").addEventListener("click", () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([field.value + "\n"], { type: "text/plain" }));
-    a.download = "SophiaLabs-licence.txt";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
+  // One block per key: a bundle buys two. The first block is the one already in the page.
+  function show(list) {
+    const tpl = box.cloneNode(true);
+    box.replaceChildren();
+    box.hidden = false;
+    list.forEach((l, i) => {
+      const part = tpl.cloneNode(true);
+      part.hidden = false;
+      part.removeAttribute("id");
+      const ta = part.querySelector("textarea");
+      ta.removeAttribute("id");
+      ta.value = l.licence;
+      ta.setAttribute("aria-label", `${l.name || "Licence"} key`);
+      if (list.length > 1) {
+        const h = document.createElement("h4");
+        h.textContent = l.name || "Licence";
+        part.prepend(h);
+      }
+      const [copy, save] = part.querySelectorAll("button");
+      copy.removeAttribute("id"); save.removeAttribute("id");
+      copy.addEventListener("click", async (e) => {
+        try { await navigator.clipboard.writeText(ta.value); e.target.textContent = "Copied"; }
+        catch (_) { ta.select(); e.target.textContent = "Press ⌘C to copy"; }
+      });
+      save.addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([ta.value + "\n"], { type: "text/plain" }));
+        a.download = (l.name || "Sophia Labs").replace(/[^A-Za-z0-9]+/g, "") + "-licence.txt";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+      box.append(...part.childNodes);
+      if (i < list.length - 1) box.append(document.createElement("hr"));
+    });
+  }
 })();
