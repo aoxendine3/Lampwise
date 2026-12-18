@@ -42,9 +42,13 @@ jobs:
 
           latest=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName --jq .tagName) || bad "no published release"
           v="${latest#v}"
-          for a in "Lampwise-$v.dmg" "Lampwise-Setup-$v.exe"; do
-            [ "$(code -r 0-1023 "https://github.com/$GITHUB_REPOSITORY/releases/download/$latest/$a")" = 206 ] \
-              || bad "download is broken: $a"
+          # Releases before the Lampwise rename were published as SophiaLabs-*; accept either name.
+          for pair in "Lampwise-$v.dmg SophiaLabs-$v.dmg" "Lampwise-Setup-$v.exe SophiaLabs-Setup-$v.exe"; do
+            ok=0
+            for a in $pair; do
+              [ "$(code -r 0-1023 "https://github.com/$GITHUB_REPOSITORY/releases/download/$latest/$a")" = 206 ] && ok=1
+            done
+            [ $ok = 1 ] || bad "download is broken: ${pair%% *}"
           done
           [ "$(code "https://github.com/$GITHUB_REPOSITORY/releases/latest")" = 200 ] || bad "releases/latest link is broken"
 
