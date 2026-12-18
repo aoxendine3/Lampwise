@@ -1,4 +1,4 @@
-# Sophia Labs (`PUBLIC FRONT-FACING STOREFRONT & RELEASES REPO`)
+# Lampwise (`PUBLIC FRONT-FACING STOREFRONT & RELEASES REPO`)
 
 > **Repository Role:** **`[PUBLIC — FRONT-FACING SITE & INSTALLER RELEASES]`** (`aoxendine3/sophia-labs`)
 > - **Local Path:** `~/Developer/sophia-labs-public`
@@ -14,7 +14,7 @@ specialist agents, running on your own Mac or Windows PC with your own models.
 - Terms: https://aoxendine3.github.io/sophia-labs/terms.html · Privacy: https://aoxendine3.github.io/sophia-labs/privacy.html
 - Security reports: see [SECURITY.md](SECURITY.md) · What changed: [CHANGELOG.md](CHANGELOG.md)
 
-**For learning and practice only.** Sophia Labs trains you for tests like the GED. It does not award a GED, diploma,
+**For learning and practice only.** Lampwise trains you for tests like the GED. It does not award a GED, diploma,
 college credit or any official qualification.
 
-This public repository holds the front-facing website (`site/`) and release installers only. All application and fulfilment source code lives in the private backend repository. Sophia Labs is proprietary software; all rights reserved.
+This public repository holds the front-facing website (`site/`) and release installers only. All application and fulfilment source code lives in the private backend repository. Lampwise is proprietary software; all rights reserved.

@@ -1,4 +1,4 @@
-"""Weekly upkeep for the Sophia Labs website and setup facts. Prints one line per problem; exits 1 if any.
+"""Weekly upkeep for the Lampwise website and setup facts. Prints one line per problem; exits 1 if any.
 
 Checks, against the live sources:
   1. Every model in site/models.json still exists in the Ollama library, is within 15% of its listed size,

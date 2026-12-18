@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Sophia Labs — Local-First Learning Studio">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Lampwise — Local-First Learning Studio">
   <defs>
     <radialGradient id="bgGlow" cx="62%" cy="46%" r="58%">
       <stop offset="0%" stop-color="#172554" stop-opacity="0.95"/>
@@ -78,7 +78,7 @@
   <!-- Left Editorial Specification Block -->
   <g transform="translate(72,152)" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
     <rect x="0" y="0" width="230" height="30" rx="15" fill="#172554" stroke="#d4af37" stroke-opacity="0.5"/>
-    <text x="16" y="20" fill="#fde68a" font-size="12" font-weight="700" letter-spacing="2">SOPHIA LABS · v1.5.0</text>
+    <text x="16" y="20" fill="#fde68a" font-size="12" font-weight="700" letter-spacing="2">LAMPWISE</text>
     <text x="0" y="92" fill="#f8fafc" font-size="48" font-weight="700" letter-spacing="-1">Learn. Prove.</text>
     <text x="0" y="148" fill="#d4af37" font-size="48" font-weight="700" letter-spacing="-1">Verify Locally.</text>
     <text x="0" y="198" fill="#94a3b8" font-size="18">43-subject curriculum · Z3 formal verifier</text>

@@ -3,11 +3,11 @@
   "agreement": {
     "version": "2026-12-17",
     "points": [
-      "Sophia Labs is for learning and practice only. It does not award a GED, a diploma, college credit or any official qualification. It trains you for official tests, which you book, pay for and take through the official testing service.",
-      "Sophia Labs is a study tool. Its teachers are AI models and can be wrong: check important answers, and do not rely on it for medical, legal or financial decisions.",
+      "Lampwise is for learning and practice only. It does not award a GED, a diploma, college credit or any official qualification. It trains you for official tests, which you book, pay for and take through the official testing service.",
+      "Lampwise is a study tool. Its teachers are AI models and can be wrong: check important answers, and do not rely on it for medical, legal or financial decisions.",
       "Your lessons, notes and progress stay on this computer. Nothing is sent anywhere unless you switch on a cloud model yourself.",
       "Setup downloads the free Ollama program (MIT licence) and open models (Apache 2.0) from their official sources, checks each file, and stores them on this computer.",
-      "You may use Sophia Labs for your own learning. You may not copy, resell or reverse-engineer the app.",
+      "You may use Lampwise for your own learning. You may not copy, resell or reverse-engineer the app.",
       "After the free 7-day trial, a licence key is needed to keep using it."
     ]
   },

@@ -36,7 +36,7 @@ const SOPHIA_FULFILMENT = {
       if (res.status === 200) {
         const data = await res.json();
         const ok = (k) => typeof k === "string" && /^SL1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(k);
-        const list = (Array.isArray(data.licences) && data.licences.length ? data.licences : [{ name: "Sophia Labs", licence: data.licence }])
+        const list = (Array.isArray(data.licences) && data.licences.length ? data.licences : [{ name: "Lampwise", licence: data.licence }])
           .filter((l) => ok(l.licence));
         if (list.length) {
           show(list);
@@ -82,7 +82,7 @@ const SOPHIA_FULFILMENT = {
       save.addEventListener("click", () => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([ta.value + "\n"], { type: "text/plain" }));
-        a.download = (l.name || "Sophia Labs").replace(/[^A-Za-z0-9]+/g, "") + "-licence.txt";
+        a.download = (l.name || "Lampwise").replace(/[^A-Za-z0-9]+/g, "") + "-licence.txt";
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       });

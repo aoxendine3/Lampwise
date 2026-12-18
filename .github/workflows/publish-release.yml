@@ -1,7 +1,7 @@
 name: Publish release
 
 # The private app repository builds the macOS installer on the owner's runner and pushes a
-# release-v<version> branch here holding SophiaLabs-<version>.dmg and SOURCE_SHA.txt (the exact
+# release-v<version> branch here holding Lampwise-<version>.dmg and SOURCE_SHA.txt (the exact
 # app commit). This workflow builds the Windows installer from that same commit on a GitHub-hosted
 # runner (free for public repositories), reading the private source through a read-only deploy key
 # (secret APP_REPO_DEPLOY_KEY). Only the finished installers are published; the source is never
@@ -34,7 +34,7 @@ jobs:
         run: |
           tag="${GITHUB_REF_NAME#release-}"; v="${tag#v}"
           [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad version '$v'"; exit 1; }
-          dmg="SophiaLabs-$v.dmg"
+          dmg="Lampwise-$v.dmg"
           test -f "$dmg" || { echo "expected $dmg"; exit 1; }
           # The branch must be main plus exactly these two files: nothing else may change.
           changed=$(git diff --name-only origin/main...HEAD)
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: SophiaLabs-setup
-          path: dist/SophiaLabs-Setup-${{ needs.check.outputs.v }}.exe
+          path: dist/Lampwise-Setup-${{ needs.check.outputs.v }}.exe
           if-no-files-found: error
           retention-days: 1
 
@@ -107,7 +107,7 @@ jobs:
           TAG: ${{ needs.check.outputs.tag }}
           V: ${{ needs.check.outputs.v }}
         run: |
-          dmg="SophiaLabs-$V.dmg"; exe="SophiaLabs-Setup-$V.exe"
+          dmg="Lampwise-$V.dmg"; exe="Lampwise-Setup-$V.exe"
           [ "$(stat -c %s "$exe")" -gt 10000000 ] || { echo "$exe is too small"; exit 1; }
           sha256sum "$dmg" "$exe" > SHA256SUMS.txt
           cat > notes.md <<NOTES
@@ -115,7 +115,7 @@ jobs:
           paste your licence key in **Settings → Licence** (buy one at https://aoxendine3.github.io/sophia-labs/#get).
 
           These builds are not yet signed with an Apple Developer ID or a Windows code-signing
-          certificate. On macOS, the first time: right-click **Sophia Labs** in Applications,
+          certificate. On macOS, the first time: right-click **Lampwise** in Applications,
           choose **Open**, then **Open** again. On Windows, if SmartScreen appears: **More info**,
           then **Run anyway**.
 
@@ -123,6 +123,6 @@ jobs:
           NOTES
           sed -i 's/^          //' notes.md
           gh release create "$TAG" "$dmg" "$exe" SHA256SUMS.txt \
-            --target main --title "Sophia Labs $V" --notes-file notes.md --latest
+            --target main --title "Lampwise $V" --notes-file notes.md --latest
       - name: Remove the hand-off branch
         run: git push origin --delete "$GITHUB_REF_NAME"

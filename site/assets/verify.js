@@ -1,4 +1,4 @@
-// Sophia Labs credential check. Runs entirely in the browser; nothing is sent anywhere.
+// Lampwise credential check. Runs entirely in the browser; nothing is sent anywhere.
 // Must reproduce the app's canonical form exactly: Python json.dumps(sort_keys=True,
 // separators=(",", ":"), ensure_ascii=False). JSON.stringify matches it for strings and
 // integers; floats that are whole numbers differ ("1.0" in Python, "1" here), so the
@@ -22,7 +22,7 @@ const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
 async function check(env) {
   if (!env || typeof env.credential !== "object" || env.credential === null)
-    return { valid: false, reason: "This is not a Sophia Labs credential file." };
+    return { valid: false, reason: "This is not a Lampwise credential file." };
   const body = new TextEncoder().encode(canon(env.credential, ""));
   if (hex(await crypto.subtle.digest("SHA-256", body)) !== env.sha256)
     return { valid: false, reason: "The contents were changed after the credential was issued." };

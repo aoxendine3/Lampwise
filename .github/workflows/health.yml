@@ -33,7 +33,7 @@ jobs:
           echo "$index" | grep -qF "$PAY" || bad "Buy button is not the live Stripe link"
           if echo "$index" | grep -qiE 'test mode|buy\.stripe\.com/test_'; then bad "test-mode text on the website"; fi
           get "$SITE/thanks.html" >/dev/null || bad "thank-you page does not load"
-          for pg in terms privacy setup; do get "$SITE/$pg.html" | grep -q "Sophia Labs" || bad "$pg page does not load"; done
+          for pg in terms privacy setup; do get "$SITE/$pg.html" | grep -q "Lampwise" || bad "$pg page does not load"; done
           get "$SITE/terms.html" | grep -q "does not award a GED" || bad "terms page lost the learning-only statement"
           get "$SITE/assets/thanks.js" | grep -qF "$WORKER" || bad "thank-you page does not point at the licence service"
           for f in assets/site.css assets/checkout.js assets/favicon.png assets/icon-256.png assets/og-card.png assets/sophia-labs-hero.svg; do
@@ -42,7 +42,7 @@ jobs:
 
           latest=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName --jq .tagName) || bad "no published release"
           v="${latest#v}"
-          for a in "SophiaLabs-$v.dmg" "SophiaLabs-Setup-$v.exe"; do
+          for a in "Lampwise-$v.dmg" "Lampwise-Setup-$v.exe"; do
             [ "$(code -r 0-1023 "https://github.com/$GITHUB_REPOSITORY/releases/download/$latest/$a")" = 206 ] \
               || bad "download is broken: $a"
           done

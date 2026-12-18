@@ -1,6 +1,6 @@
 # Security policy
 
-Sophia Labs runs on your own computer. It listens only on `127.0.0.1`, rejects requests from other web pages, keeps
+Lampwise runs on your own computer. It listens only on `127.0.0.1`, rejects requests from other web pages, keeps
 learner data in a folder only your user account can read (on macOS), and checks every downloaded runtime against a
 published SHA-256 checksum before use. What it sends over the internet, and when, is listed on the
 [privacy page](https://aoxendine3.github.io/sophia-labs/privacy.html).

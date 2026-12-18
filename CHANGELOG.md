@@ -1,6 +1,6 @@
 # Changelog
 
-What changed in each release of Sophia Labs, in plain words. Installers are on the
+What changed in each release of Lampwise, in plain words. Installers are on the
 [releases page](https://github.com/aoxendine3/sophia-labs/releases).
 
 ## 1.7.0 (in preparation)
@@ -15,7 +15,7 @@ What changed in each release of Sophia Labs, in plain words. Installers are on t
   to learn to code alongside the GED or high school.
 - **GED test guide.** Test times, scores, the steps to book, and your own state's official price, age, ID and
   retake rules, read from ged.com.
-- **Learning and practice only, stated plainly.** Sophia Labs trains you for tests like the GED; it does not
+- **Learning and practice only, stated plainly.** Lampwise trains you for tests like the GED; it does not
   award a GED, diploma or credit. [Terms](https://aoxendine3.github.io/sophia-labs/terms.html).
 - **Teaching voice.** Teachers meet you at your level, and show both sides when experts disagree.
 - Fixed: models with a hidden “thinking” mode no longer reply with an empty answer.
