@@ -5,6 +5,9 @@ What changed in each release of Lampwise, in plain words. Installers are on the
 
 ## 1.7.0 (in preparation)
 
+- **New name: Lampwise.** Sophia Labs is now Lampwise, because another education company already
+  uses the name Sophia Labs. Sophia is still your tutor's name. Your licence key, your data and
+  your download links keep working unchanged.
 - **One-click setup.** A first-run guide: agreement, a scan of your computer, a choice of teacher and checker
   models sized to it (or your own cloud key, with a plain warning), automatic install with checksum checks,
   a test that the models work, then your licence or free trial. [How setup works](https://aoxendine3.github.io/sophia-labs/setup.html).
