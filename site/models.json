@@ -1,0 +1,160 @@
+{
+  "app_version": "1.6.0",
+  "agreement": {
+    "version": "2026-12-17",
+    "points": [
+      "Sophia Labs is for learning and practice only. It does not award a GED, a diploma, college credit or any official qualification. It trains you for official tests, which you book, pay for and take through the official testing service.",
+      "Sophia Labs is a study tool. Its teachers are AI models and can be wrong: check important answers, and do not rely on it for medical, legal or financial decisions.",
+      "Your lessons, notes and progress stay on this computer. Nothing is sent anywhere unless you switch on a cloud model yourself.",
+      "Setup downloads the free Ollama program (MIT licence) and open models (Apache 2.0) from their official sources, checks each file, and stores them on this computer.",
+      "You may use Sophia Labs for your own learning. You may not copy, resell or reverse-engineer the app.",
+      "After the free 7-day trial, a licence key is needed to keep using it."
+    ]
+  },
+  "cloud_warning": "Cloud models run on another company's computers. Everything you type to that teacher, and the parts of your notes it uses, is sent to that company and handled under their privacy terms, not ours. They usually charge per use, so long sessions can cost money, and they stop working when you are offline. Local models keep everything here and cost nothing to run.",
+  "models": {
+    "qwen3.5:2b": {
+      "name": "qwen3.5:2b",
+      "family": "Qwen (Alibaba)",
+      "size_gb": 2.7,
+      "licence": "Apache-2.0",
+      "url": "https://ollama.com/library/qwen3.5"
+    },
+    "qwen3.5:4b": {
+      "name": "qwen3.5:4b",
+      "family": "Qwen (Alibaba)",
+      "size_gb": 3.3,
+      "licence": "Apache-2.0",
+      "url": "https://ollama.com/library/qwen3.5"
+    },
+    "qwen3.5:9b": {
+      "name": "qwen3.5:9b",
+      "family": "Qwen (Alibaba)",
+      "size_gb": 6.6,
+      "licence": "Apache-2.0",
+      "url": "https://ollama.com/library/qwen3.5"
+    },
+    "qwen3.5:27b": {
+      "name": "qwen3.5:27b",
+      "family": "Qwen (Alibaba)",
+      "size_gb": 17.5,
+      "licence": "Apache-2.0",
+      "url": "https://ollama.com/library/qwen3.5"
+    },
+    "granite4.1:3b": {
+      "name": "granite4.1:3b",
+      "family": "Granite (IBM)",
+      "size_gb": 2.1,
+      "licence": "Apache-2.0",
+      "url": "https://ollama.com/library/granite4.1"
+    },
+    "ministral-3:3b": {
+      "name": "ministral-3:3b",
+      "family": "Ministral (Mistral AI)",
+      "size_gb": 3.0,
+      "licence": "Apache-2.0",
+      "url": "https://ollama.com/library/ministral-3"
+    },
+    "ministral-3:8b": {
+      "name": "ministral-3:8b",
+      "family": "Ministral (Mistral AI)",
+      "size_gb": 6.0,
+      "licence": "Apache-2.0",
+      "url": "https://ollama.com/library/ministral-3"
+    },
+    "ministral-3:14b": {
+      "name": "ministral-3:14b",
+      "family": "Ministral (Mistral AI)",
+      "size_gb": 9.1,
+      "licence": "Apache-2.0",
+      "url": "https://ollama.com/library/ministral-3"
+    },
+    "gpt-oss:20b": {
+      "name": "gpt-oss:20b",
+      "family": "gpt-oss (OpenAI open weights)",
+      "size_gb": 13.8,
+      "licence": "Apache-2.0",
+      "url": "https://ollama.com/library/gpt-oss"
+    },
+    "nomic-embed-text": {
+      "name": "nomic-embed-text",
+      "family": "Nomic",
+      "size_gb": 0.3,
+      "licence": "Apache-2.0",
+      "url": "https://ollama.com/library/nomic-embed-text"
+    }
+  },
+  "tiers": [
+    {
+      "id": "lite",
+      "label": "Lite",
+      "teacher": "qwen3.5:2b",
+      "checker": "granite4.1:3b",
+      "note": "For computers with little memory. Good for everyday questions; slower on hard problems.",
+      "models": [
+        "qwen3.5:2b",
+        "granite4.1:3b",
+        "nomic-embed-text"
+      ],
+      "download_gb": 5.1
+    },
+    {
+      "id": "compact",
+      "label": "Compact",
+      "teacher": "qwen3.5:4b",
+      "checker": "ministral-3:3b",
+      "note": "Quick and capable. Right for most 8 GB computers.",
+      "models": [
+        "qwen3.5:4b",
+        "ministral-3:3b",
+        "nomic-embed-text"
+      ],
+      "download_gb": 6.6
+    },
+    {
+      "id": "standard",
+      "label": "Standard",
+      "teacher": "ministral-3:8b",
+      "checker": "qwen3.5:9b",
+      "note": "Clearer explanations and stronger maths and code. Right for 16 GB computers.",
+      "models": [
+        "ministral-3:8b",
+        "qwen3.5:9b",
+        "nomic-embed-text"
+      ],
+      "download_gb": 12.9
+    },
+    {
+      "id": "large",
+      "label": "Large",
+      "teacher": "qwen3.5:9b",
+      "checker": "gpt-oss:20b",
+      "note": "A much stronger checker for proofs and long problems. Needs 32 GB or more.",
+      "models": [
+        "qwen3.5:9b",
+        "gpt-oss:20b",
+        "nomic-embed-text"
+      ],
+      "download_gb": 20.7
+    }
+  ],
+  "runtime": {
+    "name": "Ollama",
+    "licence": "MIT",
+    "version": "v0.40.23",
+    "files": {
+      "darwin": {
+        "asset": "ollama-darwin.tgz",
+        "bytes": 194371600,
+        "sha256": "db9a87f4340ab65a2231d728f15a44cb63532c6882994dc3bdb16469e53093ed",
+        "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-darwin.tgz"
+      },
+      "win32": {
+        "asset": "ollama-windows-amd64.zip",
+        "bytes": 1819531063,
+        "sha256": "c43626a8ce01eb4c7b87cc2feca472871ce4acf040c8a3ddccde176e02af8358",
+        "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-windows-amd64.zip"
+      }
+    }
+  }
+}

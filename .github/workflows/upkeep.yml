@@ -1,0 +1,54 @@
+name: Weekly upkeep
+
+# Every Monday, re-checks what the website and the app's setup promise against the live sources:
+# the recommended models still exist, are the size we say and carry the licence we list; the pinned
+# runtime checksums still match GitHub; the GED facts the app shows are still on ged.com; every link
+# on the site still loads. Problems open (or update) one issue labelled "upkeep"; a clean run closes it.
+on:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upkeep
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the checks
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 .github/scripts/upkeep.py > report.txt
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat report.txt
+      - name: Open, update or close the upkeep issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.run.outputs.code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create upkeep --color FBCA04 --description "Weekly upkeep found something to fix" 2>/dev/null || true
+          open=$(gh issue list --label upkeep --state open --json number --jq '.[0].number')
+          if [ "$CODE" != "0" ]; then
+            { echo "The weekly upkeep check found problems on $(date -u +%F). Details: $RUN_URL"; echo; echo '```'; cat report.txt; echo '```'; echo;
+              echo "Fix in the private app repo (sophia_labs/onboarding.py or testguide.py), then run tools/export_public.py and publish the site."; } > body.md
+            if [ -n "$open" ]; then gh issue comment "$open" --body-file body.md
+            else gh issue create --title "Upkeep: setup facts or links need attention" --label upkeep --body-file body.md; fi
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "All upkeep checks pass again ($RUN_URL)."
+          fi

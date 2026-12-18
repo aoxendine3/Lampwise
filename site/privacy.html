@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="What Sophia Labs keeps on your computer, and every case where it uses the internet.">
+  <title>Privacy · Sophia Labs</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="nav wrap">
+    <a class="brand" href="./"><img src="assets/icon-256.png" alt="" width="28" height="28"> Sophia Labs</a>
+  </header>
+
+  <main class="wrap doc">
+    <p class="kicker">Privacy</p>
+    <h1 class="display">Your learning stays on your computer.</h1>
+    <p class="lede">Sophia Labs has no accounts, no tracking and no analytics service. Here is what it keeps, where, and the short list of times it uses the internet.</p>
+
+    <h2>What stays on your computer</h2>
+    <ul>
+      <li>Your name, goals, plan, lessons, answers, notes, conversations and progress.</li>
+      <li>The record log of what the app did, and the key it uses to sign your credentials.</li>
+      <li>Your licence key. Keys are checked on your computer; no server is contacted to activate them.</li>
+      <li>Any cloud keys you add, readable only by your user account and never shown back beyond the last four characters.</li>
+    </ul>
+    <p>It's all kept in one folder: <code>~/Library/Application Support/SophiaLabs</code> on a Mac, <code>%APPDATA%\SophiaLabs</code> on Windows. On a Mac, only your user account can read it.</p>
+
+    <h2>When the app uses the internet</h2>
+    <p>Only in these cases, and only when you start them:</p>
+    <table>
+      <tr><th>When</th><th>What is sent, and to whom</th></tr>
+      <tr><td>Setup downloads the runtime</td><td>A download request to GitHub for the official Ollama release. The file is checked against its published checksum before use.</td></tr>
+      <tr><td>Setup or Settings downloads a model</td><td>A download request to the Ollama model library for that model.</td></tr>
+      <tr><td>You press <em>Look it up</em></td><td>A short search phrase made from your question, sent to Wikipedia.</td></tr>
+      <tr><td>You open a library video or link</td><td>The video or page loads from its own site (videos use YouTube's privacy-enhanced mode).</td></tr>
+      <tr><td>You check your state in the GED test guide</td><td>Only your state's name, as part of the address of its official page on ged.com.</td></tr>
+      <tr><td>You turn on a cloud model with your own key</td><td>What you send to that teacher, and the parts of your notes it uses, go to that provider under their privacy terms. Cloud models are off until you turn them on, and the app warns you first.</td></tr>
+    </table>
+    <p>Nothing else leaves your computer: no usage statistics, no crash reports, no learning data.</p>
+
+    <h2>Buying a licence</h2>
+    <p>Payments are handled by Stripe on its own checkout page. Sophia Labs never sees your card. The licence service receives your purchase details from Stripe so it can show your licence key on the thank-you page.</p>
+
+    <h2>This website</h2>
+    <p>This site is hosted on GitHub Pages and uses no cookies, analytics or trackers. The credential check page runs in your browser and uploads nothing.</p>
+
+    <h2>Removing your data</h2>
+    <p>Delete the folder above to remove everything the app stored. Models downloaded by setup are kept by Ollama; remove each one with <code>ollama rm</code> and the model's name, for example <code>ollama rm qwen3.5:9b</code>.</p>
+
+    <h2>Questions</h2>
+    <p>Open an issue on <a href="https://github.com/aoxendine3/sophia-labs/issues">GitHub</a>, or reply to your purchase receipt for anything about a payment.</p>
+    <p class="mute small">Last updated 2026-12-17.</p>
+  </main>
+
+  <footer class="wrap foot">
+    <span>© 2026 Anthony Oxendine. All rights reserved.</span>
+    <span class="mute"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="setup.html">How setup works</a><a href="verify.html">Check a credential</a></span>
+  </footer>
+</body>
+</html>
