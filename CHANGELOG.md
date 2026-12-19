@@ -3,7 +3,7 @@
 What changed in each release of Lampwise, in plain words. Installers are on the
 [releases page](https://github.com/aoxendine3/Lampwise/releases).
 
-## 1.7.0 (in preparation)
+## 1.6.0 (in preparation)
 
 - **New name: Lampwise.** Sophia Labs is now Lampwise, because another education company already
   uses the name Sophia Labs. Sophia is still your tutor's name. Your licence key, your data and
