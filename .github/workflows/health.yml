@@ -20,7 +20,7 @@ jobs:
       - name: Website, downloads, checkout and licence service
         env:
           GH_TOKEN: ${{ github.token }}
-          SITE: https://aoxendine3.github.io/sophia-labs
+          SITE: https://aoxendine3.github.io/Lampwise
           WORKER: https://sophia-labs-fulfilment.superanjox.workers.dev
           PAY: https://buy.stripe.com/dRm28r9Fc0d207d8xAdIA03
         run: |

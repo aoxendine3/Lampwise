@@ -52,7 +52,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: aoxendine3/sophia-labs-app
+          repository: aoxendine3/Lampwise-app
           ref: ${{ needs.check.outputs.sha }}
           ssh-key: ${{ secrets.APP_REPO_DEPLOY_KEY }}
           persist-credentials: false
@@ -112,7 +112,7 @@ jobs:
           sha256sum "$dmg" "$exe" > SHA256SUMS.txt
           cat > notes.md <<NOTES
           Install: macOS (Apple Silicon) \`.dmg\`, or the Windows \`Setup.exe\`. Free for 7 days; then
-          paste your licence key in **Settings → Licence** (buy one at https://aoxendine3.github.io/sophia-labs/#get).
+          paste your licence key in **Settings → Licence** (buy one at https://aoxendine3.github.io/Lampwise/#get).
 
           These builds are not yet signed with an Apple Developer ID or a Windows code-signing
           certificate. On macOS, the first time: right-click **Lampwise** in Applications,
