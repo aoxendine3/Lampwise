@@ -92,3 +92,7 @@ installers. The application and licence-service source live in a private reposit
 Lampwise was called *Sophia Labs* until December 2026; Sophia remains your tutor's name.
 
 Lampwise is proprietary software by XORAS Systems. All rights reserved.
+
+## Licensing
+
+Lampwise is proprietary software; all rights reserved. See [`LICENSE`](LICENSE). Use of the app is governed by the [Terms of use](https://aoxendine3.github.io/Lampwise/terms.html).
