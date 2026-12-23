@@ -80,19 +80,19 @@ releases. [Full list with checksums](https://aoxendine3.github.io/Lampwise/setup
 
 - [Terms of use](https://aoxendine3.github.io/Lampwise/terms.html) ·
   [Privacy](https://aoxendine3.github.io/Lampwise/privacy.html) ·
-  [Refunds](https://aoxendine3.github.io/Lampwise/refunds.html)
-- Questions or problems: [open an issue](https://github.com/aoxendine3/Lampwise/issues), or reply to
-  your purchase receipt for anything about a payment.
-- Security reports: see [SECURITY.md](SECURITY.md). What changed: [CHANGELOG.md](CHANGELOG.md).
+  [Refunds](https://aoxendine3.github.io/Lampwise/refunds.html) ·
+  [Verify a credential](https://aoxendine3.github.io/Lampwise/verify.html)
+- **Support & questions:** see [SUPPORT.md](SUPPORT.md), [open an issue](https://github.com/aoxendine3/Lampwise/issues),
+  or email **xoras.systems@gmail.com** (or reply to your purchase receipt) for billing and licence help.
+- **Verify your download:** every release includes a `SHA256SUMS.txt` file so you can verify your installer's SHA-256 checksum before opening it.
+- **Security & contributing:** report security issues privately via [SECURITY.md](SECURITY.md); see [CONTRIBUTING.md](CONTRIBUTING.md) for feedback and documentation fixes, and [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## About this repository
 
-This public repository holds the website (`site/`, published to GitHub Pages) and the release
-installers. The application and licence-service source live in a private repository.
+This public repository holds the website (`site/`, published to GitHub Pages), documentation, and the
+official release installers. The application and licence-service source live in a private repository.
 Lampwise was called *Sophia Labs* until December 2026; Sophia remains your tutor's name.
-
-Lampwise is proprietary software by XORAS Systems. All rights reserved.
 
 ## Licensing
 
-Lampwise is proprietary software; all rights reserved. See [`LICENSE`](LICENSE). Use of the app is governed by the [Terms of use](https://aoxendine3.github.io/Lampwise/terms.html).
+Lampwise is proprietary software by Anthony Oxendine (XORAS Systems); all rights reserved. See [`LICENSE`](LICENSE). Use of the app is governed by the [Terms of use](https://aoxendine3.github.io/Lampwise/terms.html).

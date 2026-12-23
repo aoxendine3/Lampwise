@@ -21,4 +21,5 @@ What changed in each release of Lampwise, in plain words. Installers are on the
 - **Learning and practice only, stated plainly.** Lampwise trains you for tests like the GED; it does not
   award a GED, diploma or credit. [Terms](https://aoxendine3.github.io/Lampwise/terms.html).
 - **Teaching voice.** Teachers meet you at your level, and show both sides when experts disagree.
+- **Documentation, support & security hygiene.** Added dedicated `CONTRIBUTING.md`, `SUPPORT.md` (`xoras.systems@gmail.com`), structured GitHub issue templates, and verified `SHA256SUMS.txt` download guidance.
 - Fixed: models with a hidden “thinking” mode no longer reply with an empty answer.
