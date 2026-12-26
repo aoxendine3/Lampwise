@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-UA = {"User-Agent": "sophia-labs-upkeep (+https://github.com/aoxendine3/sophia-labs)"}
+UA = {"User-Agent": "lampwise-upkeep (+https://github.com/aoxendine3/Lampwise)"}
 LICENCE_TEXT = {"Apache-2.0": r"Apache License", "MIT": r"\bMIT\b|Permission is hereby granted"}
 problems: list[str] = []
 
